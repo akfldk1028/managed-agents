@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3 · 에이전트별 상세 로직 · Knowledge Wiki 공부</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
-<nav class="top"><a href="index.html">홈</a><a href="1-architecture.html">1 전체 구조</a><a href="6-real-run.html">★ 실제 실행 기록</a><a href="2-folders.html">2 폴더·파일</a><a href="3-agents.html" class=on>3 에이전트 로직</a><a href="4-wiki.html">4 위키 내부</a><a href="5-ask-cost-safety.html">5 질문·비용·안전</a></nav>
+<nav class="top"><a href="index.html">홈</a><a href="0-problem.html">0 왜·뭐가 다른가</a><a href="1-architecture.html">1 전체 구조</a><a href="6-real-run.html">★ 실제 실행 기록</a><a href="2-folders.html">2 폴더·파일</a><a href="3-agents.html" class=on>3 에이전트 로직</a><a href="4-wiki.html">4 위키 내부</a><a href="5-ask-cost-safety.html">5 질문·비용·안전</a></nav>
 <h1>3 · 에이전트별 상세 로직</h1>
 
 <p class="s">에이전트마다 <b>순서도 → 규칙표</b>. 규칙은 프롬프트 원문에서 가져왔습니다 (해결기는 노트북 셀의 프롬프트).</p>
@@ -61,6 +61,19 @@
 <tr><td>4</td><td><b>링크 구조</b>: 본문의 엔티티 언급은 전부 [[슬러그]], redlink는 노드 생성 또는 불가 사유 기록</td><td>그래프 연결성</td></tr>
 <tr><td>5</td><td><b>중복 병합</b> 규칙 (organizer): 합침, alias 기록, 스텁, 전체 grep 재지정, 같은 alias는 한 노드에만</td><td>"한 이름 = 한 노드"</td></tr>
 <tr><td>6</td><td><b>읽기 비용</b>: _index 맨 위 "Where to start"(≤40줄), 8KB 넘는 노드는 "Current picture"(≤30줄), escalations는 요약 줄부터</td><td>분석가가 윗부분만 읽고 멈춤 → 토큰 절약</td></tr></table>
+
+<h2>실제 예시: 이 기록 실행에서 각 에이전트가 낸 결과</h2>
+<table><tr><th>에이전트</th><th>이번 실행에서 실제로</th></tr>
+<tr><td>lead</td><td>워크플로 이름 "Deal knowledge wiki build", 단계 [Extract, Resolve, Analyze, Organize, Report]를 스스로 정함. 입력 157,957 토큰 / 출력 5,464 / $0.21</td></tr>
+<tr><td>추출기 ×25</td><td>29개 문서를 전부 filed로 보고 ("Documents no extractor reported filing: none"). 동시에 25개 시작 (12초 시점에 전부)</td></tr>
+<tr><td>해결기</td><td>해결 <b>9</b>, 확인 불가 <b>1</b>, 열린 채 <b>303</b> (RESOLVE_LIMIT=10 때문). 110초, $0.28</td></tr>
+<tr><td>검증기 ×25</td><td>비용의 72%($11.50). 쓰기 이력 1,096건 = 새로 만듦 212 + 수정 884 (수정은 추출기·검증기·해결기·정리기가 공유 파일에 덧붙인 것)</td></tr>
+<tr><td>정리기</td><td>색인 <b>210줄</b>, 남은 <code>MOVED TO</code> 스텁 1개를 런 뒤 제거("Removed 1 MOVED TO stubs"), 366초 단독 실행</td></tr></table>
+<h3>그래도 남은 것 (정리기 후 실제 린트)</h3>
+<pre class="cd">깨진 링크 30개   예: open_questions/10k-fy2023-part3.md → [[credit-agreement]]  (자료에 없는 계약서를 가리킴: 정상)
+이름 중복 주장 6개 예: 'ga sqrs ii' 를 entities/general-atlantic-sqrs-ii.md 와 entities/general-atlantic.md 가 둘 다 alias로 가짐
+                    'google domains' → google-domains-asset-acquisition.md 와 google.md
+스텁 0 · 색인 누락 0 · 이름 불일치 0 · 슬러그 위반 0 · 12개 파일이 20KB 초과(정보용)</pre>
 
 <div class="pager"><a href="2-folders.html">← 2 폴더·파일</a><a href="4-wiki.html">4 위키 내부 →</a></div>
 </main></body></html>

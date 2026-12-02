@@ -2,8 +2,9 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>5 · 질문 단계 · 비용 · 안전 · Knowledge Wiki 공부</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
-<nav class="top"><a href="index.html">홈</a><a href="1-architecture.html">1 전체 구조</a><a href="6-real-run.html">★ 실제 실행 기록</a><a href="2-folders.html">2 폴더·파일</a><a href="3-agents.html">3 에이전트 로직</a><a href="4-wiki.html">4 위키 내부</a><a href="5-ask-cost-safety.html" class=on>5 질문·비용·안전</a></nav>
+<nav class="top"><a href="index.html">홈</a><a href="0-problem.html">0 왜·뭐가 다른가</a><a href="1-architecture.html">1 전체 구조</a><a href="6-real-run.html">★ 실제 실행 기록</a><a href="2-folders.html">2 폴더·파일</a><a href="3-agents.html">3 에이전트 로직</a><a href="4-wiki.html">4 위키 내부</a><a href="5-ask-cost-safety.html" class=on>5 질문·비용·안전</a></nav>
 <h1>5 · 질문 단계 · 비용 · 안전</h1>
+
 
 
 <!-- 7 compare -->
@@ -16,7 +17,7 @@
 <rect class="b" x="30" y="40" width="80" height="34" rx="6"/><text x="70" y="62" text-anchor="middle" class="sm">질문1</text>
 <rect class="b" x="30" y="110" width="80" height="34" rx="6"/><text x="70" y="132" text-anchor="middle" class="sm">질문2</text>
 <rect class="b" x="30" y="180" width="80" height="34" rx="6"/><text x="70" y="202" text-anchor="middle" class="sm">질문3</text>
-<rect class="b" x="300" y="70" width="120" height="110" rx="8"/><text x="360" y="120" text-anchor="middle" class="bd">원문</text><text x="360" y="138" text-anchor="middle" class="sm mu">42개 공시</text>
+<rect class="b" x="300" y="70" width="120" height="110" rx="8"/><text x="360" y="120" text-anchor="middle" class="bd">원문</text><text x="360" y="138" text-anchor="middle" class="sm mu">10개 문서(core)</text>
 <line class="ln" x1="110" y1="57" x2="300" y2="90" marker-end="url(#a6)"/><line class="ln" x1="110" y1="127" x2="300" y2="127" marker-end="url(#a6)"/><line class="ln" x1="110" y1="197" x2="300" y2="165" marker-end="url(#a6)"/>
 <text x="150" y="250" class="sm" style="fill:var(--bad)">매번 처음부터 · 문서 간 비교를 매번 다시</text>
 <rect class="b" x="480" y="100" width="90" height="50" rx="8"/><text x="525" y="130" text-anchor="middle" class="bd">원문</text>
@@ -56,6 +57,18 @@
 
 
 
+
+<!--EX5-->
+<h2>실제 예시: 질문 1개의 전체 과정과 답</h2>
+<p class="s">질문(노트북 셀에서): <code>ask("What is the per-share merger consideration, and how did it change during the process?", store.id)</code> → 읽기·검색 4번, 입력 50,760토큰(그중 새 토큰 19,619), 토큰비 $0.003.</p>
+<div class="qt"><b>분석가(Haiku, 위키 읽기 전용)의 실제 답</b><br>
+합병 대가는 <b>주당 $46.50 현금</b>(이자 없음). 최초 <b>$44.00</b>에서 계약 수정으로 인상.<br>
+· <b>최초(2024-05-13):</b> $44.00 [8k-merger-announcement | as-of 2024-05-13; defm14a-merger-proxy-part7]<br>
+· <b>수정(2024-09-09):</b> $46.50 (약 5.7%↑). 입찰은 9/16 $46.50로 개시 [8k-amended-agreement; squarespace-take-private | Timeline]<br>
+· <b>클로징(2024-10-17):</b> $46.50 현금 지급 확인 [8k-closing]<br>
+위키엔 인상 이유가 없음. 두 출처(DEFM14A 위임장, Centerview 의견서)는 아직 $44.00을 현재가로 적고 있으나 <b>대체된 값</b>.</div>
+<h3>가장 큰 읽기 비교 (같은 계열 질문 "입찰 결과·클로징" 기록)</h3>
+<p class="s">위키 쪽: 가장 큰 읽기가 <code>_index.md</code> 9,563자 (읽기 5번). 원문 쪽: <code>8k_closing.txt</code> 18,624자를 통째로 읽음 (읽기 3번, 그래도 $0.042 vs $0.003). 같은 사실을 찾는 데 위키는 색인부터 읽으며 좁혀 가고, 원문은 문서를 통째로 여는 방식이라 토큰이 훨씬 듦.</p>
 
 <div class="pager"><a href="4-wiki.html">← 4 위키 내부</a><span></span></div>
 </main></body></html>

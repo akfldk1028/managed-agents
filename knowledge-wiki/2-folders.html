@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2 · 폴더·파일 구조 (뭐가 어디에) · Knowledge Wiki 공부</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
-<nav class="top"><a href="index.html">홈</a><a href="1-architecture.html">1 전체 구조</a><a href="6-real-run.html">★ 실제 실행 기록</a><a href="2-folders.html" class=on>2 폴더·파일</a><a href="3-agents.html">3 에이전트 로직</a><a href="4-wiki.html">4 위키 내부</a><a href="5-ask-cost-safety.html">5 질문·비용·안전</a></nav>
+<nav class="top"><a href="index.html">홈</a><a href="0-problem.html">0 왜·뭐가 다른가</a><a href="1-architecture.html">1 전체 구조</a><a href="6-real-run.html">★ 실제 실행 기록</a><a href="2-folders.html" class=on>2 폴더·파일</a><a href="3-agents.html">3 에이전트 로직</a><a href="4-wiki.html">4 위키 내부</a><a href="5-ask-cost-safety.html">5 질문·비용·안전</a></nav>
 <h1>2 · 폴더·파일 구조 (뭐가 어디에)</h1>
 
 <p class="s">처음 보면 파일이 많아 보이지만 <b>노트북 1개가 주인공</b>이고 나머지는 재료입니다.</p>
@@ -84,6 +84,26 @@
 <tr><td>29~35 질문</td><td>읽기 전용 마운트로 4개 질문(가격 변천, EBITDA, 구매자 SPV, 함정)</td></tr>
 <tr><td>36~39 비용 비교</td><td>위키 Haiku vs 원문 Sonnet, 6문항, 손익분기</td></tr>
 <tr><td>41~42 정리</td><td>세션·에이전트·환경 보관/삭제, 위키는 기본 유지</td></tr></table>
+
+<h2>실제 예시: 빌드가 끝난 뒤 위키 폴더 (진짜 기록)</h2>
+<p class="s">기록 위치: <code>~/.cache/knowledge_wiki/runs/2026-11-01T16-47-41Z/build_the_knowledge_wiki/wiki</code> · 212개 파일. 노트북이 검사한 <code>_index.md</code>의 실제 구성:</p>
+<div class="tree"><span class="td">wiki/</span>
+├─ _schema.md <span class="tc">(빌드 전에 내가 심은 규칙, 변경 없음 확인됨)</span>
+├─ _index.md  <span class="tc">9개 섹션</span>
+│    <span class="tc">Where to start (14줄) · Deal, event and contract nodes (12줄)
+│     Squarespace company and overflow nodes (37줄) · Buyer chain and sponsor side (26줄)
+│     Stockholders and rollover holders (12줄) · People: management and directors (21줄)
+│     Advisers, counsel and agents (13줄) · Source documents: relations, metrics, open questions (88줄)
+│     Red flags and escalations (1줄)</span>
+├─ escalations.md <span class="tc">94,901자. 맨 위는 이런 헤더:</span>
+│    <span class="tc">name: escalations / description: Ranked red-flag list ... / metadata: created by batch-16 extraction (DEFM14A part 3); ranking maintained by the organizer</span>
+├─ SKILL.md
+├─ <span class="td">entities/</span> (121개)  <span class="tc">예: squarespace.md (102,386 B, 45섹션), general-atlantic-support-agreement.md (14,502자),
+│                   spaceship-purchaser, spaceship-group-mergerco, permira, surveyorlux, centerview-partners, jp-morgan-securities ...</span>
+├─ <span class="td">metrics/</span> (29개)         <span class="tc">문서 1개당 1파일: 10k-fy2023-part3.md, defm14a-merger-proxy-part4.md ...</span>
+├─ <span class="td">relations/</span> (29개)
+└─ <span class="td">open_questions/</span> (29개)   <span class="tc">defm14a-merger-proxy-part3.md ...</span></div>
+<p class="s">"문서 1개 = metrics·relations·open_questions 각 1파일" 이라서 29개씩(문서 파일 29개). 사실의 출처 태그 실제 형태: <code>[source: 10k-fy2023-part3 | as-of: 2023-12-31]</code></p>
 
 <div class="pager"><a href="6-real-run.html">← ★ 실제 실행 기록</a><a href="3-agents.html">3 에이전트 로직 →</a></div>
 </main></body></html>
