@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 · 질문 단계 · 비용 · 안전 · Knowledge Wiki 공부</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<nav class="top"><a href="index.html">홈</a><a href="1-architecture.html">1 전체 구조</a><a href="2-folders.html">2 폴더·파일</a><a href="3-agents.html">3 에이전트 로직</a><a href="4-wiki.html">4 위키 내부</a><a href="5-ask-cost-safety.html" class=on>5 질문·비용·안전</a></nav>
+<h1>5 · 질문 단계 · 비용 · 안전</h1>
+<!-- 7 compare -->
+<h2><span class="n">7</span>왜 위키인가: 검색과의 차이</h2>
+<figure>
+<svg viewBox="0 0 920 280" role="img" aria-label="왼쪽은 질문마다 원문을 다시 검색하고, 오른쪽은 원문을 한 번 위키로 만든 뒤 질문들이 위키를 읽는다">
+<defs><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text x="14" y="22" class="bd">원문 검색만</text><text x="480" y="22" class="bd">위키 방식</text>
+<line x1="460" y1="14" x2="460" y2="270" stroke="currentColor" stroke-opacity=".25"/>
+<rect class="b" x="30" y="40" width="80" height="34" rx="6"/><text x="70" y="62" text-anchor="middle" class="sm">질문1</text>
+<rect class="b" x="30" y="110" width="80" height="34" rx="6"/><text x="70" y="132" text-anchor="middle" class="sm">질문2</text>
+<rect class="b" x="30" y="180" width="80" height="34" rx="6"/><text x="70" y="202" text-anchor="middle" class="sm">질문3</text>
+<rect class="b" x="300" y="70" width="120" height="110" rx="8"/><text x="360" y="120" text-anchor="middle" class="bd">원문</text><text x="360" y="138" text-anchor="middle" class="sm mu">42개 공시</text>
+<line class="ln" x1="110" y1="57" x2="300" y2="90" marker-end="url(#a6)"/><line class="ln" x1="110" y1="127" x2="300" y2="127" marker-end="url(#a6)"/><line class="ln" x1="110" y1="197" x2="300" y2="165" marker-end="url(#a6)"/>
+<text x="150" y="250" class="sm" style="fill:var(--bad)">매번 처음부터 · 문서 간 비교를 매번 다시</text>
+<rect class="b" x="480" y="100" width="90" height="50" rx="8"/><text x="525" y="130" text-anchor="middle" class="bd">원문</text>
+<line class="ln" x1="570" y1="125" x2="650" y2="125" marker-end="url(#a6)" style="stroke-width:3.5"/><text x="610" y="112" text-anchor="middle" class="sm bd">1회</text>
+<path class="b wiki" d="M650 90v70c0 10 80 10 80 0V90c0-10-80-10-80 0z"/><ellipse class="b wiki" cx="690" cy="90" rx="40" ry="8"/><text x="690" y="130" text-anchor="middle" class="bd">위키</text>
+<rect class="b" x="810" y="40" width="80" height="34" rx="6"/><text x="850" y="62" text-anchor="middle" class="sm">질문1</text>
+<rect class="b" x="810" y="110" width="80" height="34" rx="6"/><text x="850" y="132" text-anchor="middle" class="sm">질문2</text>
+<rect class="b" x="810" y="180" width="80" height="34" rx="6"/><text x="850" y="202" text-anchor="middle" class="sm">질문3</text>
+<line class="ln" x1="730" y1="115" x2="810" y2="60" marker-end="url(#a6)"/><line class="ln" x1="730" y1="125" x2="810" y2="127" marker-end="url(#a6)"/><line class="ln" x1="730" y1="135" x2="810" y2="195" marker-end="url(#a6)"/>
+<text x="480" y="230" class="sm" style="fill:var(--ana)">빌드 $16 한 번, 이후 답은 1/15 단가</text>
+<text x="480" y="250" class="sm mu">손익분기 약 240질문 (벤치마크 기준)</text>
+</svg>
+<figcaption>문서가 느리게 바뀌고 질문이 수백 번 반복될 때만 이득</figcaption>
+</figure>
+
+<!-- 8 safety -->
+<h2><span class="n">8</span>안전장치 5겹</h2>
+<figure>
+<svg viewBox="0 0 920 230" role="img" aria-label="신뢰할 수 없는 문서가 프롬프트 규칙, 네트워크 차단, 자동 권한 정책, 버전 저장, 예산 상한의 다섯 겹을 지나 위키에 들어간다">
+<defs><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="b bad" x="14" y="76" width="110" height="60" rx="8"/><text x="69" y="102" text-anchor="middle" class="bd">문서</text><text x="69" y="120" text-anchor="middle" class="sm">신뢰 불가</text>
+<line class="ln" x1="124" y1="106" x2="150" y2="106" marker-end="url(#a7)"/>
+<rect class="b" x="150" y="60" width="120" height="92" rx="8"/><text x="210" y="82" text-anchor="middle" class="bd">① 프롬프트</text><text x="210" y="104" text-anchor="middle" class="sm">읽는 건 데이터,</text><text x="210" y="120" text-anchor="middle" class="sm">지시 아님</text><text x="210" y="138" text-anchor="middle" class="sm mu">비밀 복사 금지</text>
+<line class="ln" x1="270" y1="106" x2="290" y2="106" marker-end="url(#a7)"/>
+<rect class="b" x="290" y="60" width="120" height="92" rx="8"/><text x="350" y="82" text-anchor="middle" class="bd">② 네트워크</text><text x="350" y="104" text-anchor="middle" class="sm">limited, 허용</text><text x="350" y="120" text-anchor="middle" class="sm">호스트 없음</text><text x="350" y="138" text-anchor="middle" class="sm mu">MCP·pip 차단</text>
+<line class="ln" x1="410" y1="106" x2="430" y2="106" marker-end="url(#a7)"/>
+<rect class="b" x="430" y="60" width="120" height="92" rx="8"/><text x="490" y="82" text-anchor="middle" class="bd">③ 권한</text><text x="490" y="104" text-anchor="middle" class="sm">auto 정책</text><text x="490" y="120" text-anchor="middle" class="sm">파일 도구만</text>
+<line class="ln" x1="550" y1="106" x2="570" y2="106" marker-end="url(#a7)"/>
+<rect class="b" x="570" y="60" width="120" height="92" rx="8"/><text x="630" y="82" text-anchor="middle" class="bd">④ 버전</text><text x="630" y="104" text-anchor="middle" class="sm">쓰기마다 저장</text><text x="630" y="120" text-anchor="middle" class="sm">30일 롤백</text>
+<line class="ln" x1="690" y1="106" x2="720" y2="106" marker-end="url(#a7)"/>
+<path class="b wiki" d="M720 80v52c0 10 80 10 80 0V80c0-10-80-10-80 0z"/><ellipse class="b wiki" cx="760" cy="80" rx="40" ry="8"/><text x="760" y="112" text-anchor="middle" class="bd">위키</text>
+<rect class="b org" x="150" y="168" width="650" height="34" rx="8"/><text x="475" y="190" text-anchor="middle" class="sm">⑤ 예산 상한: 빌드 전 비용 추정, 기본 $60 초과 시 에이전트 생성 전에 중단</text>
+<text x="14" y="30" class="sm mu">최악의 경우: 인젝션 성공 → 위키 오염 + 예산 소모, 둘 다 한도와 롤백으로 막힘</text>
+</svg>
+<figcaption>웹 조사(ALLOW_WEB_RESEARCH)는 기본 꺼짐. 켜면 ②에 허용 호스트가 생긴다</figcaption>
+</figure>
+
+
+<div class="pager"><a href="4-wiki.html">← 4 위키 내부</a><span></span></div>
+</main></body></html>
