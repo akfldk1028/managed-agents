@@ -43,3 +43,5 @@ nav.top a:hover{border-color:var(--wiki)}
 .tree{font:13px/1.6 ui-monospace,Consolas,monospace;white-space:pre;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .tree .td{color:var(--wiki);font-weight:700}.tree .tc{color:var(--mute)}.tree .tk{color:var(--ext);font-weight:700}
 table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--card)}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{font-weight:700}
+
+pre.cd{font:12.5px/1.55 ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:auto;margin:6px 0}

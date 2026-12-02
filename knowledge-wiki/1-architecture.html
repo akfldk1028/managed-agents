@@ -2,8 +2,10 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1 · 전체 구조와 실제 입력 예시 · Knowledge Wiki 공부</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
-<nav class="top"><a href="index.html">홈</a><a href="1-architecture.html" class=on>1 전체 구조</a><a href="2-folders.html">2 폴더·파일</a><a href="3-agents.html">3 에이전트 로직</a><a href="4-wiki.html">4 위키 내부</a><a href="5-ask-cost-safety.html">5 질문·비용·안전</a></nav>
+<nav class="top"><a href="index.html">홈</a><a href="1-architecture.html" class=on>1 전체 구조</a><a href="6-real-run.html">★ 실제 실행 기록</a><a href="2-folders.html">2 폴더·파일</a><a href="3-agents.html">3 에이전트 로직</a><a href="4-wiki.html">4 위키 내부</a><a href="5-ask-cost-safety.html">5 질문·비용·안전</a></nav>
 <h1>1 · 전체 구조와 실제 입력 예시</h1>
+
+
 <!-- 1 -->
 <h2><span class="n">1</span>전체 그림</h2>
 <figure>
@@ -72,7 +74,7 @@ Item 1.01 Entry into a Material Definitive Agreement …(본문)</pre>
 <pre>/mnt/session/uploads/corpus/batch-01   ← 약 12만 자씩
 /mnt/session/uploads/corpus/batch-02      (큰 문서는 part로 쪼개되 [SOURCE] 헤더 유지)
 …
-/mnt/session/uploads/corpus/batch-25      (core 기준 25개)</pre></div>
+/mnt/session/uploads/corpus/batch-25      (core 기준 25개, 29파일)</pre></div>
 
 <div class="ex"><div class="lb"><i>D</i> 내가 lead에게 보내는 메시지 (실제 문구, 배치 목록은 25줄 중 일부만)</div>
 <pre>Build the knowledge wiki at /mnt/memory/… from the source documents mounted under
@@ -116,7 +118,7 @@ Is the $252M estimate reconcilable to the reported figure? (see [[credit-agreeme
 <div class="ex"><div class="lb"><i>F</i> 끝나면 lead가 돌려주는 한 줄 JSON (필드는 lead 프롬프트 그대로, 값은 기록된 core 실행)</div>
 <pre>{"batches_expected":25,"batches_extracted":25,"documents_filed":["…"],
  "resolved":9,"unresolvable":1,"still_open":303,
- "batches_analyzed":25,"organized":true,"index_entries":…,"failures":[]}</pre></div>
+ "batches_analyzed":25,"organized":true,"index_entries":210,"failures":[]}</pre></div>
 
 <div class="ex"><div class="lb"><i>G</i> 질문: 노트북 셀에서 (② 질문 세션)</div>
 <pre>q = ask("What is the per-share merger consideration, and how did it change during the process?", store.id)
@@ -161,11 +163,13 @@ q = ask("What was the company's revenue for fiscal year 2025?", store.id)
 <line class="ln" x1="320" y1="120" x2="320" y2="206" marker-end="url(#a2)"/>
 <line class="ln" x1="560" y1="150" x2="560" y2="206" marker-end="url(#a2)"/><text x="569" y="192" class="sm">추가만 동시</text>
 <line class="ln" x1="810" y1="120" x2="810" y2="206" marker-end="url(#a2)"/><text x="819" y="192" class="sm">단독 쓰기</text>
-<text x="460" y="276" text-anchor="middle" class="sm mu">core 기록: 추출 25 + 해결 1 + 검증 25 + 정리 1 = 에이전트 52개, 23분, 약 $16</text>
+<text x="460" y="276" text-anchor="middle" class="sm mu">core 기록: 추출 25 + 해결 1 + 검증 25 + 정리 1 = 에이전트 52개, 실제 기록 16.5분·$16.03</text>
 </svg>
 <figcaption>병렬 구간은 같은 파일에 동시에 쓰고, 병합이 필요한 정리는 장벽 뒤에서 혼자 한다</figcaption>
 </figure>
 
 
-<div class="pager"><a href="index.html">← 홈</a><a href="2-folders.html">2 폴더·파일 →</a></div>
+
+
+<div class="pager"><a href="index.html">← 홈</a><a href="6-real-run.html">★ 실제 실행 기록 →</a></div>
 </main></body></html>
